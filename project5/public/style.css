@@ -1,0 +1,304 @@
+body {
+	background-color: white;
+	font-family: 'Geist', sans-serif;
+	color: black;
+	position: relative;
+	width: 100%;
+	height: 100%;
+	margin: 0 auto;
+}
+
+p {
+	margin: 0;
+	line-height: normal;
+}
+
+/* the nav, the paper and the last updated box sit side by side in one row */
+#page-row {
+	display: flex;
+	align-items: center;
+	gap: 48px;
+	padding: 56px 62px;
+	min-height: 1263px;
+	box-sizing: border-box;
+}
+
+nav {
+	display: flex;
+	flex-direction: column;
+	gap: 25px;
+	flex-shrink: 0;
+}
+
+nav a {
+	color: #282828;
+	font-size: 24px;
+	text-decoration: none;
+	opacity: 0.5;
+	filter: blur(2px);
+}
+
+nav a.active {
+	opacity: 1;
+	filter: blur(0px);
+}
+
+/* flex: 1 makes the paper take up all the space left in the row */
+.paper {
+	position: relative;
+	flex: 1;
+	height: 1151px;
+	background-image: url('paper.jpg');
+	background-size: cover;
+}
+
+.title {
+	font-size: 24px;
+	text-transform: uppercase;
+}
+
+#photo-row {
+	position: absolute;
+	left: 35px;
+	right: 35px;
+	top: 124px;
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+}
+
+#photo-box {
+	position: relative;
+	display: block;
+	width: 255px;
+	height: 255px;
+	border: 1px solid #848484;
+}
+
+#photo-left {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 22px;
+}
+
+#upload-button {
+	padding: 12px 24px;
+	border: 1px solid #848484;
+	font-size: 20px;
+}
+
+.past-photo {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+#plus {
+	position: absolute;
+	left: 107px;
+	top: 107px;
+	width: 40px;
+	height: 40px;
+}
+
+#plus.picked {
+	left: 0px;
+	top: 0px;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	z-index: 100;
+}
+
+.hidden {
+	display: none;
+}
+
+#photo-error {
+	color: red;
+}
+
+#photo-input {
+	display: none;
+}
+
+#feeling {
+	position: absolute;
+	left: 35px;
+	right: 35px;
+	top: 446px;
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+}
+
+#feeling-box {
+	position: relative;
+	height: 478px;
+	border: 1px solid black;
+	font-size: 20px;
+}
+
+.past-feeling,
+#feeling-box textarea {
+	position: absolute;
+	left: 22px;
+	right: 22px;
+	top: 20px;
+}
+
+#feeling-box textarea {
+	width: calc(100% - 44px);
+	height: 438px;
+	padding: 0;
+	border: none;
+	outline: none;
+	resize: none;
+	background-color: transparent;
+	font-family: 'Geist', sans-serif;
+	font-size: 20px;
+	line-height: normal;
+	color: black;
+	opacity: 0.8;
+	z-index: 100;
+}
+
+#update {
+	position: absolute;
+	right: 35px;
+	top: 1023px;
+	width: 270px;
+	height: 69px;
+	border: 1px solid #848484;
+	background-color: transparent;
+	font-family: 'Geist', sans-serif;
+	font-size: 27px;
+	color: black;
+}
+
+#last-updated {
+	flex-shrink: 0;
+	width: 20%;
+	height: 205px;
+	padding-left: 26px;
+	padding-top: 63px;
+	background-image: url('last-updated.jpg');
+	background-size: cover;
+	font-size: 20px;
+}
+
+#last-updated-label {
+	color: #676767;
+	margin-bottom: 17px;
+}
+
+#last-updated-date {
+	font-family: 'Geist Mono', monospace;
+	white-space: nowrap;
+}
+
+.photo-fade-0 {
+	z-index: 7;
+	opacity: 0.8;
+	filter: blur(0px);
+}
+.photo-fade-1 {
+	z-index: 6;
+	opacity: 0.4;
+	filter: blur(5px);
+}
+.photo-fade-2 {
+	z-index: 5;
+	opacity: 0.2;
+	filter: blur(10px);
+}
+.photo-fade-3 {
+	z-index: 4;
+	opacity: 0.1;
+	filter: blur(15px);
+}
+.photo-fade-4 {
+	z-index: 3;
+	opacity: 0.05;
+	filter: blur(20px);
+}
+.photo-fade-5 {
+	z-index: 2;
+	opacity: 0.025;
+	filter: blur(25px);
+}
+.photo-fade-6 {
+	z-index: 1;
+	opacity: 0.0125;
+	filter: blur(30px);
+}
+
+.newest-photo {
+	z-index: 8;
+}
+
+.text-fade-0 {
+	z-index: 7;
+	opacity: 0.5;
+	filter: blur(2px);
+}
+.text-fade-1 {
+	z-index: 6;
+	opacity: 0.4;
+	filter: blur(3px);
+}
+.text-fade-2 {
+	z-index: 5;
+	opacity: 0.2;
+	filter: blur(4px);
+}
+.text-fade-3 {
+	z-index: 4;
+	opacity: 0.1;
+	filter: blur(6px);
+}
+.text-fade-4 {
+	z-index: 3;
+	opacity: 0.05;
+	filter: blur(7px);
+}
+.text-fade-5 {
+	z-index: 2;
+	opacity: 0.025;
+	filter: blur(8px);
+}
+.text-fade-6 {
+	z-index: 1;
+	opacity: 0.0125;
+	filter: blur(9px);
+}
+/* about has no last updated box, so leave its space empty (333px box + 26px padding + 40px gap) */
+#about-paper {
+	margin-right: 399px;
+	height: 532px;
+	background-image: url('paper-about.jpg');
+}
+
+#about-text {
+	position: absolute;
+	left: 35px;
+	right: 35px;
+	top: 102px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	font-size: 20px;
+}
+
+#about-label {
+	font-family: 'Geist Mono', monospace;
+	color: #848484;
+}
+
+#about-first-line {
+	margin-bottom: 12px;
+}

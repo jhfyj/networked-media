@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+
+		<title>{% block title %}{% endblock %}</title>
+		<link rel="stylesheet" href="/style.css" />
+	</head>
+	<body>
+		<div id="page-row">
+			<nav>
+				<a href="/theCurrent/the-current" class="{% block currentActive %}{% endblock %}">THE CURRENT</a>
+				<a href="/theCurrent/about" class="{% block aboutActive %}{% endblock %}">ABOUT</a>
+				<a href="/theCurrent/logout">LOG OUT</a>
+			</nav>
+
+			{% block content %}
+			{% endblock %}
+		</div>
+	</body>
+</html>

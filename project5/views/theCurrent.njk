@@ -1,0 +1,72 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}the current{% endblock %}
+
+{% block currentActive %}active{% endblock %}
+
+{% block content %}
+	{% for oneEntry in entriesThatFaded %}
+	<!--
+	date: {{ oneEntry.date }}
+	feeling: {{ oneEntry.feeling }}
+	photo: {{ oneEntry.photo }}
+	-->
+	{% endfor %}
+	<form class="paper" method="POST" action="/theCurrent/update" enctype="multipart/form-data">
+		<div id="photo-row">
+			<div id="photo-left">
+				<p class="title">Photo of the day</p>
+				<label id="upload-button" for="photo-input">UPLOAD PHOTO</label>
+				{% if entry == "missing" %}
+				<p id="photo-error">please add a photo and a feeling</p>
+				{% endif %}
+			</div>
+
+			<div id="photo-box">
+
+				{% for oneEntry in entriesStillOnPage %}
+
+					{% if oneEntry.photo %}
+						{% if oneEntry.timestamp == newestPhoto.timestamp %}
+						<img class="past-photo photo-fade-{{ oneEntry.daysOld }} newest-photo" src="{{ oneEntry.photo }}">
+						{% else %}
+						<img class="past-photo photo-fade-{{ oneEntry.daysOld }}" src="{{ oneEntry.photo }}">
+						{% endif %}
+					{% endif %}
+
+				{% endfor %}
+
+				{% if aPhotoIsShowing %}
+				<img id="plus" class="hidden" src="/plus.svg">
+				{% else %}
+				<img id="plus" src="/plus.svg">
+				{% endif %}
+			</div>
+			<input type="file" id="photo-input" name="photo" accept="image/*">
+		</div>
+
+		<div id="feeling">
+			<p class="title">Tell me about your day</p>
+			<div id="feeling-box">
+				{% for oneEntry in entriesStillOnPage %}
+					<p class="past-feeling text-fade-{{ oneEntry.daysOld }}">
+						{% if oneEntry.timestamp == newestFeeling.timestamp %}
+						Last entry:
+						{% endif %}
+						{{ oneEntry.feeling }}
+					</p>
+
+				{% endfor %}
+				<textarea name="feeling" required></textarea>
+			</div>
+		</div>
+		<input id="update" type="submit" value="UPDATE">
+	</form>
+
+	<div id="last-updated">
+		<p id="last-updated-label">LAST UPDATED</p>
+		<p id="last-updated-date">{{ lastUpdated }}</p>
+	</div>
+	<script src="/main.js"></script>
+
+{% endblock %}
